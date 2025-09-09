@@ -6,6 +6,7 @@ import (
 
 type SeatChooseInterface interface {
 	GetSeatChooseInfo(id int32) (*model.SeatChooseInfo, error)
+	GetSeatChooseList() ([]*model.SeatChooseInfo, error)
 	UpsertSeatChooseInfo(counter *model.SeatChooseInfo) (*model.SeatChooseInfo, error)
 }
 

@@ -84,3 +84,34 @@ func GetSeatChooseInfoHandler(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("content-type", "application/json")
 	w.Write(msg)
 }
+
+func GetSeatChooseListHandler(w http.ResponseWriter, r *http.Request) {
+	res := &JsonResult{}
+
+	if r.Method != http.MethodGet {
+		res.Code = -1
+		res.ErrorMsg = fmt.Sprintf("请求方法 %s 不支持", r.Method)
+		msg, err := json.Marshal(res)
+		if err != nil {
+			http.Error(w, "Marshal res 失败", http.StatusBadRequest)
+			return
+		}
+		w.Header().Set("content-type", "application/json")
+		w.Write(msg)
+	}
+
+	result, err := dao.SeatChooseImp.GetSeatChooseList()
+	if err != nil {
+		res.Code = -2
+		res.ErrorMsg = err.Error()
+	} else {
+		res.Data = result
+	}
+	msg, err := json.Marshal(res)
+	if err != nil {
+		http.Error(w, "Marshal res 失败", http.StatusBadRequest)
+		return
+	}
+	w.Header().Set("content-type", "application/json")
+	w.Write(msg)
+}

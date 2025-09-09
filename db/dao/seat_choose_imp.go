@@ -8,6 +8,16 @@ import (
 
 const seat_choose_tableName = "SeatChoose"
 
+func (imp *SeatChooseInterfaceImp) GetSeatChooseList() ([]*model.SeatChooseInfo, error) {
+	var err error
+	var counter []*model.SeatChooseInfo
+
+	cli := db.Get()
+	err = cli.Table(seat_choose_tableName).Find(&counter).Error
+
+	return counter, err
+}
+
 func (imp *SeatChooseInterfaceImp) GetSeatChooseInfo(id int32) (*model.SeatChooseInfo, error) {
 	var err error
 	var counter = new(model.SeatChooseInfo)

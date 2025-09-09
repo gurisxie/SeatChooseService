@@ -18,6 +18,7 @@ func main() {
 
 	http.HandleFunc("/api/seatChoose/get", service.GetSeatChooseInfoHandler)
 	http.HandleFunc("/api/seatChoose/upsert", service.SaveSeatChooseInfoHandler)
+	http.HandleFunc("/api/seatChoose/list", service.GetSeatChooseListHandler)
 
 	log.Fatal(http.ListenAndServe(":80", nil))
 }
